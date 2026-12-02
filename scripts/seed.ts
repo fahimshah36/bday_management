@@ -2,12 +2,11 @@ import { config } from "dotenv";
 
 config({ path: ".env.local", override: true });
 
-const { default: mongoose } = await import("mongoose");
-const { connectDB } = await import("../src/lib/mongodb");
-const { default: Person } = await import("../src/models/Person");
-const { INITIAL_BIRTHDAYS } = await import("../src/lib/seed-data");
-
 async function seed() {
+  const mongoose = (await import("mongoose")).default;
+  const { connectDB } = await import("../src/lib/mongodb");
+  const { default: Person } = await import("../src/models/Person");
+  const { INITIAL_BIRTHDAYS } = await import("../src/lib/seed-data");
   if (!process.env.MONGODB_URI) {
     console.error(
       "MONGODB_URI is not set. Copy .env.example to .env.local and fill it in."
